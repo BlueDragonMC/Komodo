@@ -3,7 +3,6 @@ package com.bluedragonmc.komodo
 import com.bluedragonmc.api.grpc.ServerTracking
 import com.velocitypowered.api.event.Subscribe
 import com.velocitypowered.api.event.proxy.ProxyPingEvent
-import com.velocitypowered.api.network.ProtocolVersion
 import com.velocitypowered.api.proxy.server.ServerPing.SamplePlayer
 import com.velocitypowered.api.proxy.server.ServerPing.Version
 import com.velocitypowered.api.util.Favicon
@@ -100,11 +99,15 @@ class ServerListPingHandler {
                 }
             }
 
+            val v = Komodo.PROTOCOL_VERSION
+            val versionString =
+                if (v.mostRecentSupportedVersion == v.versionIntroducedIn) v.versionIntroducedIn else "${v.versionIntroducedIn}-${v.mostRecentSupportedVersion}"
+
             event.ping = event.ping.asBuilder()
                 .favicon(favicon)
                 .description(motd)
                 .onlinePlayers(lastOnlinePlayerCount)
-                .version(Version(ProtocolVersion.MINECRAFT_26_3.protocol, "26.3"))
+                .version(Version(Komodo.PROTOCOL_VERSION.protocol, versionString))
                 .samplePlayers(*samplePlayers.toTypedArray())
                 .build()
         } catch (t: Throwable) {
@@ -116,7 +119,7 @@ class ServerListPingHandler {
     private val pool = object : CoroutineScope {
         override val coroutineContext: CoroutineContext =
             Dispatchers.IO + SupervisorJob() + CoroutineName("File I/O") +
-                RpcErrors.handler("File I/O", logger)
+                    RpcErrors.handler("File I/O", logger)
     }
 
     init {

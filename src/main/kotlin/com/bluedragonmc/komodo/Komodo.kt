@@ -8,10 +8,12 @@ import com.google.inject.Inject
 import com.google.protobuf.Empty
 import com.velocitypowered.api.event.Subscribe
 import com.velocitypowered.api.event.connection.DisconnectEvent
+import com.velocitypowered.api.event.connection.PreLoginEvent
 import com.velocitypowered.api.event.player.KickedFromServerEvent
 import com.velocitypowered.api.event.player.ServerConnectedEvent
 import com.velocitypowered.api.event.proxy.ProxyInitializeEvent
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent
+import com.velocitypowered.api.network.ProtocolVersion
 import com.velocitypowered.api.plugin.Plugin
 import com.velocitypowered.api.proxy.Player
 import com.velocitypowered.api.proxy.ProxyServer
@@ -66,6 +68,8 @@ class Komodo {
 
     companion object {
         lateinit var INSTANCE: Komodo
+
+        val PROTOCOL_VERSION: ProtocolVersion = ProtocolVersion.MINECRAFT_26_3
     }
 
     @Subscribe
@@ -263,6 +267,24 @@ class Komodo {
                 }
             }
         }
+    }
+
+    @Subscribe
+    fun onPreLogin(event: PreLoginEvent) {
+        // Reject clients who are joining using the wrong version.
+        val version = event.connection.protocolVersion
+        if (version == PROTOCOL_VERSION) return
+
+        logger.info(
+            "Rejecting {}: client version {} != expected version {}.",
+            event.username, version.mostRecentSupportedVersion, PROTOCOL_VERSION.mostRecentSupportedVersion
+        )
+        event.result = PreLoginEvent.PreLoginComponentResult.denied(
+            Component.text(
+                "Unsupported Minecraft version. Please reconnect using Minecraft ${PROTOCOL_VERSION.mostRecentSupportedVersion}.",
+                NamedTextColor.RED
+            )
+        )
     }
 
     @Subscribe
