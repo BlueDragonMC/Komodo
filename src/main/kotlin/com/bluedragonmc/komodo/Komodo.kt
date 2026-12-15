@@ -69,7 +69,7 @@ class Komodo {
     companion object {
         lateinit var INSTANCE: Komodo
 
-        val PROTOCOL_VERSION: ProtocolVersion = ProtocolVersion.MINECRAFT_26_3
+        val PROTOCOL_VERSION: ProtocolVersion = ProtocolVersion.MINECRAFT_26_4
     }
 
     @Subscribe

@@ -26,7 +26,7 @@ LABEL com.bluedragonmc.environment=development
 WORKDIR /proxy
 
 # Add Velocity
-ADD "https://fill-data.papermc.io/v1/objects/0844bcabdcdb4f5b875906fd4c3365bc1bb76918e42bc595ed88ad195258dd75/velocity-4.3.1-45.jar" /proxy/proxy.jar
+ADD "https://fill-data.papermc.io/v1/objects/b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78/velocity-4.4.1-1.jar" /proxy/proxy.jar
 
 # Add LuckPerms for permissions
 COPY --from=luckperms /tmp/luckperms.jar /proxy/plugins/LuckPerms.jar

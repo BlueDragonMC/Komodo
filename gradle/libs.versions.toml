@@ -3,7 +3,7 @@
 jvm = "25"
 kotlin = "2.4.21"
 shadow = "9.6.1"
-velocity = "4.2.1-SNAPSHOT"
+velocity = "4.4.1"
 caffeine = "3.3.1"
 minimessage = "5.2.0"
 coroutines = "1.11.0"

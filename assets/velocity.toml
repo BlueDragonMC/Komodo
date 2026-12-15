@@ -6,7 +6,7 @@ bind = "0.0.0.0:25565"
 
 # What should be the MOTD? This gets displayed when the player adds your server to
 # their server list. Only MiniMessage format is accepted.
-motd = "<#2792F7>Blue</#2792F7><#4EB2F4>Dragon </#4EB2F4><dark_gray>[</dark_gray><green>26.3</green><dark_gray>]"
+motd = "<#2792F7>Blue</#2792F7><#4EB2F4>Dragon </#4EB2F4><dark_gray>[</dark_gray><green>26.4</green><dark_gray>]"
 
 # What should we display for the maximum number of players? (Velocity does not support a cap
 # on the number of players online.)
